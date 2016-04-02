@@ -2,7 +2,7 @@
 
 In dynamic languages like Lisps, Python, and even Bash, it's often useful to have an `eval` function that takes a string-ish representation of code as its argument and returns the result of executing that code. In Python and Bash, `eval` takes a raw string representation of code like `"myFunc(arg)"`. In Lisps, `eval` takes a "quoted" representation of code like `'(my-func arg)`. In literally every Lisp I've come across, eval is so important that it's taken for granted. Were this project [zygomys](https://github.com/glycerine/zygomys), without the constraint of "this code must _be_ Go", it would be (_relatively_) straightforward to add macros that match normal Lisp expectations....
 
-But Piklisp is trying to fill the paradoxical niche of "be Lisp _and_ Go" instead of merely being a Lisp that _integrates with_ Go. So in Piklisp it's not even clear to me how to _define_ what a proper `eval` is meant to do here, much less how to implement it. Essentially, if all Piklisp code is meant to "compile" into Go, then it can't have any remaining "Lisp magic" (`eval`, modifying functions, macros, etc) after the conversion. So every magic thing has to be "compiled" away. Purely Piklisp structures can be manipulated into whatever's desired easily enough, but things get really complex really fast when trying to also "compile" into Go.
+But Golid is trying to fill the paradoxical niche of "be Lisp _and_ Go" instead of merely being a Lisp that _integrates with_ Go. So in Golid it's not even clear to me how to _define_ what a proper `eval` is meant to do here, much less how to implement it. Essentially, if all Golid code is meant to "compile" into Go, then it can't have any remaining "Lisp magic" (`eval`, modifying functions, macros, etc) after the conversion. So every magic thing has to be "compiled" away. Purely Golid structures can be manipulated into whatever's desired easily enough, but things get really complex really fast when trying to also "compile" into Go.
 
 It's probably doable. There are several projects that do something close to "`eval` in go" (see below). But it's also extremely complex....
 
@@ -13,7 +13,7 @@ It's probably doable. There are several projects that do something close to "`ev
 * What if you want to change that function-changing function at runtime to change calls to `fmt.Printf` to a custom logging function instead of an extra return value?
 * What if you want to change it to convert `fmt.Printf` into something even fancier, like `if err := TryToLog(args); err != nil { return nil nil err; }`, while automatically inserting the correct number and type of zero values for the function's signature?
 
-Once we're in Go, we can't do that anymore, at least not without a bunch of possibly-crazier hacking around and kludging. So Piklisp "Lisp magic" has some seemingly-inherent constraints.
+Once we're in Go, we can't do that anymore, at least not without a bunch of possibly-crazier hacking around and kludging. So Golid "Lisp magic" has some seemingly-inherent constraints.
 
 * All use of `eval`, `quote`, `macro`, and other "Lisp magic" must "compile away" during Go conversion.
 * "Lisp magic" will be limited to macros, with a few supporting builtins (likely `gensym`, `sym2str`, `str2sym`, and maybe a few others).

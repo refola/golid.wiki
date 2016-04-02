@@ -1,4 +1,4 @@
-# Motivation for making Piklisp
+# Motivation for making Golid
 
 When programming, I often need to see the value of some variable or
 expression in order to understand what's going on. In go, I can do
